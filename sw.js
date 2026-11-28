@@ -1,0 +1,6 @@
+/* Hosted-only, scope-limited, versioned offline pack. No third-party requests cached. */
+const CACHE='gir-atlas-v2-20261128';
+const FILES=['./index.html','./reference.html','./manifest.webmanifest','./icon.svg','./README.md','./VERIFICATION.md','./ALL_1500_PROMPTS.md','./FOLLOWUP_RECIPES.md','./MASTER_ORCHESTRATOR.md','./sources/atlas.json','./sources/crosswalk.csv','./sources/handoff.schema.json','./sources/example_handoff.json','./sources/VERIFICATION.md','./sources/README(20261127-163234).md'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('gir-atlas-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const u=new URL(event.request.url),scope=new URL(self.registration.scope);if(event.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;const relative='./'+u.pathname.slice(scope.pathname.length);if(relative!=='./'&&!FILES.includes(relative))return;event.respondWith(caches.open(CACHE).then(async cache=>{const target=relative==='./'?'./index.html':relative;const cached=await cache.match(target);return cached||fetch(event.request)}))});

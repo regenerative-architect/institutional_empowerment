@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "challenge_id": "GIR-134",
+  "stage": "LISTEN",
+  "status": "draft",
+  "jurisdiction": null,
+  "producer_role": "Hospital supply coordinator (candidate)",
+  "receiver_role": "Biomedical engineering team (candidate)",
+  "authorization": "unverified",
+  "evidence": [],
+  "indicator": {
+    "definition": "Critical supply stockout hours per facility-month",
+    "unit": "hours/facility-month",
+    "baseline": null,
+    "target": null,
+    "observed": null,
+    "scope": null
+  },
+  "handoff": {
+    "artifact": "Redacted facility needs inventory",
+    "acceptance_test": "Facility, item, observation interval and source documented; no patient identifiers",
+    "deadline": null,
+    "fallback": "Record missing information and request authorized local review"
+  },
+  "safeguards": [
+    "Qualified clinical and engineering approval required",
+    "No patient-identifying information"
+  ]
+}
